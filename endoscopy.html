@@ -15,6 +15,57 @@
     <style>
         body { font-family: 'Sarabun', sans-serif; }
     </style>
+
+    <style>	
+@keyframes blink-text {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0; /* ซ่อนข้อความชั่วคราวเพื่อให้ดูเหมือนกระพริบ */
+  }
+}
+
+/* สไตล์สำหรับคำว่า NEW หรือ UPDATE แบบไม่มีกรอบ */
+.text-new {
+  color: #e60000;          /* สีแดง (เปลี่ยนสีได้ตามต้องการ) */
+  font-weight: bold;       /* ตัวหนา */
+  font-size: 0.85em;       /* ขนาดเล็กกว่าข้อความหลักเล็กน้อย */
+  margin-left: 6px;        /* เว้นระยะห่างจากข้อความด้านหน้า */
+  vertical-align: super;   /* ยกตัวอักษรขึ้นเล็กน้อย (ถ้าต้องการให้อยู่ระดับเดียวกันให้ลบบรรทัดนี้ออก) */
+  animation: blink-text 1s infinite; /* กระพริบทุกๆ 1 วินาที ตลอดเวลา */
+}
+
+/* ตัวอย่างสีสำหรับคำว่า UPDATE (ถ้าต้องการแยกสี) */
+.text-update {
+  color: #0066cc;          /* สีน้ำเงิน */
+  font-weight: bold;
+  font-size: 0.85em;
+  margin-left: 6px;
+  animation: blink-text 1.2s infinite;
+}
+	</style>
+<style>
+  .bell-blink {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin-left: 6px;
+    color: #e53935; /* สีระฆัง (สีแดง) */
+    animation: bell-ring 1.2s infinite;
+    transform-origin: top center;
+  }
+
+  @keyframes bell-ring {
+    0%, 100% { transform: rotate(0deg); opacity: 1; }
+    15% { transform: rotate(15deg); }
+    30% { transform: rotate(-15deg); }
+    45% { transform: rotate(10deg); opacity: 0.3; }
+    60% { transform: rotate(-10deg); opacity: 1; }
+    75% { transform: rotate(5deg); }
+  }
+</style>
+    
 </head>
 <body class="bg-pink-50 text-gray-800">
 
